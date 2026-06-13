@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakura Arc — Anime Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --bg-void:    #0a0a0f;
+      --bg-ink:     #0d0f1a;
+      --bg-surface: #13151f;
+      --bg-card:    #181b28;
+      --bg-card-hover: #1e2235;
+      --accent-violet: #7c3aed;
+      --accent-violet-glow: rgba(124,58,237,0.35);
+      --accent-pink:   #f472b6;
+      --accent-pink-soft: rgba(244,114,182,0.15);
+      --accent-gold:   #fbbf24;
+      --text-white: #f8f4ef;
+      --text-mid:   #c4bfda;
+      --text-muted: #6b7280;
+      --text-mono:  #a78bfa;
+      --border:     rgba(255,255,255,0.07);
+      --border-glow: rgba(124,58,237,0.4);
+      --radius-card: 12px;
+      --radius-pill: 999px;
+      --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-void);
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+    ul { list-style: none; }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(16px, 4vw, 56px);
+      height: 64px;
+      background: rgba(10,10,15,0.72);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.04em;
+      color: var(--text-white);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span {
+      color: var(--accent-violet);
+    }
+    .nav-logo .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent-pink);
+      display: inline-block; margin-bottom: 2px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 28px;
+    }
+    .nav-links a {
+      color: var(--text-mid);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text-white); }
+    .nav-links a.active { color: var(--accent-violet); }
+    .nav-cta {
+      background: var(--accent-violet);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .nav-cta:hover {
+      background: #6d28d9;
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px var(--accent-violet-glow);
+    }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text-white); border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Mobile nav */
+    .nav-mobile {
+      display: none;
+      position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+      background: rgba(10,10,15,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      flex-direction: column; gap: 0;
+      padding: 8px 0 16px;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      color: var(--text-mid); font-weight: 500;
+      padding: 12px 28px;
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-mobile a:hover { color: var(--text-white); background: rgba(255,255,255,0.04); }
+    .nav-mobile .nav-cta {
+      margin: 8px 28px 0;
+      text-align: center;
+      display: block;
+      padding: 10px;
+      border-radius: var(--radius-card);
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-mesh {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(124,58,237,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(244,114,182,0.12) 0%, transparent 60%);
+    }
+    .hero-left {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(32px, 6vw, 96px) clamp(16px, 4vw, 56px);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-pink);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block; width: 28px; height: 1px;
+      background: var(--accent-pink);
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      color: var(--text-white);
+      margin-bottom: 28px;
+    }
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      max-width: 440px;
+      color: var(--text-mid);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent-violet);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      padding: 13px 28px;
+      border-radius: var(--radius-pill);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-primary:hover {
+      background: #6d28d9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px var(--accent-violet-glow);
+    }
+    .btn-ghost {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--text-mid);
+      font-weight: 500;
+      font-size: 0.875rem;
+      border: 1px solid var(--border);
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      transition: color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .btn-ghost:hover {
+      color: var(--text-white);
+      border-color: var(--accent-violet);
+      transform: translateY(-2px);
+    }
+    .btn-ghost .play-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent-pink-soft);
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(244,114,182,0.3);
+    }
+    .btn-ghost .play-icon svg { fill: var(--accent-pink); }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px;
+    }
+    .hero-stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 0.04em;
+      color: var(--text-white); line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem; color: var(--text-muted);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Hero right — diagonal manga panel grid */
+    .hero-right {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; top: 0; left: -2px; bottom: 0; width: 80px; z-index: 2;
+      background: linear-gradient(to right, var(--bg-void), transparent);
+      pointer-events: none;
+    }
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+    .hero-panel:first-child {
+      grid-row: 1 / 3;
+    }
+    .hero-panel img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: brightness(0.88) saturate(1.1);
+    }
+    .hero-panel:hover img { transform: scale(1.04); }
+    .hero-panel-label {
+      position: absolute; bottom: 12px; left: 12px; right: 12px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem; letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.92);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+      pointer-events: none;
+    }
+    .hero-panel-badge {
+      position: absolute; top: 10px; left: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.08em;
+      background: var(--accent-violet);
+      color: #fff; padding: 3px 8px;
+      border-radius: var(--radius-pill);
+    }
+    /* violet slash divider */
+    .hero-slash {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%; transform: translateX(-50%);
+      width: 3px; z-index: 3;
+      background: linear-gradient(180deg, transparent 0%, var(--accent-violet) 30%, var(--accent-pink) 70%, transparent 100%);
+      box-shadow: 0 0 24px var(--accent-violet-glow);
+      pointer-events: none;
+    }
+
+    /* ─── TICKER ─────────────────────────────────────────────── */
+    .ticker {
+      background: var(--accent-violet);
+      padding: 10px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .ticker-track {
+      display: flex; gap: 0;
+      animation: ticker-move 28s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0 28px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.95rem; letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.88);
+    }
+    .ticker-item span { color: rgba(255,255,255,0.4); font-size: 0.65rem; }
+    @keyframes ticker-move {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION WRAPPER ────────────────────────────────────── */
+    .section {
+      padding: clamp(48px, 7vw, 96px) clamp(16px, 5vw, 80px);
+    }
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-violet);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: 0.02em;
+      color: var(--text-white);
+      line-height: 1;
+    }
+    .section-link {
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--accent-violet);
+      letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 6px;
+      white-space: nowrap;
+      transition: color var(--transition), gap var(--transition);
+    }
+    .section-link:hover { color: var(--accent-pink); gap: 10px; }
+    .section-link::after { content: '→'; }
+
+    /* ─── FILTER PILLS ───────────────────────────────────────── */
+    .filters {
+      display: flex; gap: 8px; margin-bottom: 36px;
+      overflow-x: auto; padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      flex-shrink: 0;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      transition: all var(--transition);
+    }
+    .filter-pill:hover, .filter-pill.active {
+      background: var(--accent-violet);
+      border-color: var(--accent-violet);
+      color: #fff;
+      box-shadow: 0 0 14px var(--accent-violet-glow);
+    }
+
+    /* ─── ANIME GRID ─────────────────────────────────────────── */
+    .anime-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .anime-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      position: relative;
+      cursor: pointer;
+    }
+    .anime-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-glow);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 1px var(--border-glow);
+    }
+    .anime-card-img {
+      position: relative;
+      aspect-ratio: 2/3;
+      overflow: hidden;
+    }
+    .anime-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      filter: brightness(0.9);
+    }
+    .anime-card:hover .anime-card-img img { transform: scale(1.06); }
+    .anime-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,15,0.95) 0%, rgba(10,10,15,0.2) 50%, transparent 100%);
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .anime-card:hover .anime-card-overlay { opacity: 1; }
+    .anime-card-quick {
+      position: absolute; bottom: 12px; left: 12px; right: 12px;
+      opacity: 0; transform: translateY(8px);
+      transition: all var(--transition);
+      display: flex; gap: 6px;
+    }
+    .anime-card:hover .anime-card-quick { opacity: 1; transform: translateY(0); }
+    .quick-btn {
+      flex: 1; text-align: center;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 7px 4px;
+      border-radius: 6px;
+      background: rgba(124,58,237,0.88);
+      color: #fff;
+      transition: background var(--transition);
+    }
+    .quick-btn:hover { background: var(--accent-violet); }
+    .quick-btn.outline {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .quick-btn.outline:hover { background: rgba(255,255,255,0.18); }
+    .card-rank {
+      position: absolute; top: 10px; left: 10px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem; letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.4);
+      line-height: 1;
+    }
+    .card-status {
+      position: absolute; top: 10px; right: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.08em;
+      padding: 3px 7px; border-radius: var(--radius-pill);
+    }
+    .status-airing { background: rgba(52,211,153,0.2); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+    .status-finished { background: rgba(148,163,184,0.15); color: #94a3b8; border: 1px solid rgba(148,163,184,0.2); }
+    .status-upcoming { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
+    .anime-card-body {
+      padding: 14px 14px 16px;
+    }
+    .anime-card-genre {
+      display: flex; gap: 5px; margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .genre-tag {
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent-violet);
+      background: rgba(124,58,237,0.12);
+      padding: 2px 7px; border-radius: 4px;
+    }
+    .anime-card-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700; font-size: 0.92rem;
+      color: var(--text-white); line-height: 1.35;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .anime-card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .anime-score {
+      display: flex; align-items: center; gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--accent-gold);
+    }
+    .anime-score svg { width: 12px; height: 12px; fill: var(--accent-gold); flex-shrink: 0; }
+    .anime-eps {
+      font-size: 0.72rem; color: var(--text-muted);
+    }
+
+    /* ─── FEATURED BANNER ────────────────────────────────────── */
+    .featured {
+      background: var(--bg-ink);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .featured-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+    }
+    .featured-art {
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-art img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75) saturate(1.15);
+    }
+    .featured-art::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 60%, var(--bg-ink) 100%);
+    }
+    .featured-art-badge {
+      position: absolute; top: 24px; left: 24px; z-index: 1;
+      background: var(--accent-pink);
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem; letter-spacing: 0.1em;
+      padding: 5px 14px; border-radius: var(--radius-pill);
+    }
+    .featured-content {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(28px, 4vw, 56px);
+    }
+    .featured-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-pink);
+      margin-bottom: 14px;
+    }
+    .featured-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 0.95; letter-spacing: 0.02em;
+      color: var(--text-white);
+      margin-bottom: 20px;
+    }
+    .featured-desc {
+      color: var(--text-mid);
+      font-size: 0.92rem; line-height: 1.75;
+      max-width: 380px;
+      margin-bottom: 28px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .featured-tags {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .featured-tag {
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--text-mid);
+      border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: var(--radius-pill);
+    }
+    .featured-meta {
+      display: flex; gap: 24px; margin-bottom: 32px;
+    }
+    .featured-meta-item { }
+    .featured-meta-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--text-white);
+    }
+    .featured-meta-key {
+      font-size: 0.7rem; color: var(--text-muted);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ─── SEASONAL ───────────────────────────────────────────── */
+    .seasonal-scroll {
+      display: flex; gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-violet) transparent;
+    }
+    .seasonal-scroll::-webkit-scrollbar { height: 3px; }
+    .seasonal-scroll::-webkit-scrollbar-track { background: transparent; }
+    .seasonal-scroll::-webkit-scrollbar-thumb { background: var(--accent-violet); border-radius: 2px; }
+    .seasonal-card {
+      flex-shrink: 0;
+      width: 160px;
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform var(--transition), border-color var(--transition);
+      cursor: pointer;
+    }
+    .seasonal-card:hover {
+      transform: scale(1.04) translateY(-3px);
+      border-color: var(--accent-pink);
+    }
+    .seasonal-card-img {
+      aspect-ratio: 2/3;
+      overflow: hidden;
+    }
+    .seasonal-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .seasonal-card:hover .seasonal-card-img img { transform: scale(1.08); }
+    .seasonal-card-body {
+      padding: 10px 10px 12px;
+    }
+    .seasonal-card-title {
+      font-weight: 700; font-size: 0.78rem;
+      color: var(--text-white);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35; margin-bottom: 5px;
+    }
+    .seasonal-card-score {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--accent-gold);
+      display: flex; align-items: center; gap: 4px;
+    }
+    .seasonal-card-score svg { width: 10px; height: 10px; fill: var(--accent-gold); }
+
+    /* ─── STUDIOS ────────────────────────────────────────────── */
+    .studios-section { background: var(--bg-ink); }
+    .studios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .studio-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 28px 20px;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 12px;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .studio-card:hover {
+      border-color: var(--accent-violet);
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px var(--accent-violet-glow);
+    }
+    .studio-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .studio-name {
+      font-weight: 700; font-size: 0.88rem;
+      color: var(--text-white); text-align: center;
+    }
+    .studio-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: var(--text-muted);
+    }
+
+    /* ─── NEWSLETTER ─────────────────────────────────────────── */
+    .newsletter {
+      background: linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(244,114,182,0.08) 100%);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      margin: 0 clamp(16px, 5vw, 80px);
+      padding: clamp(36px, 5vw, 72px) clamp(24px, 5vw, 72px);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .newsletter-text .section-eyebrow { margin-bottom: 10px; }
+    .newsletter-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      line-height: 1; letter-spacing: 0.02em;
+      color: var(--text-white); margin-bottom: 10px;
+    }
+    .newsletter-sub {
+      color: var(--text-mid); font-size: 0.9rem; max-width: 380px;
+    }
+    .newsletter-form {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      min-width: 280px;
+    }
+    .newsletter-input {
+      flex: 1; min-width: 200px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 12px 20px;
+      color: var(--text-white); font: inherit; font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .newsletter-input::placeholder { color: var(--text-muted); }
+    .newsletter-input:focus { border-color: var(--accent-violet); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    .footer {
+      padding: clamp(40px, 6vw, 72px) clamp(16px, 5vw, 80px) 32px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .nav-logo { font-size: 1.5rem; margin-bottom: 14px; }
+    .footer-tagline {
+      color: var(--text-muted); font-size: 0.85rem; line-height: 1.7;
+      max-width: 260px; margin-bottom: 20px;
+    }
+    .footer-socials {
+      display: flex; gap: 10px;
+    }
+    .footer-social {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.75rem; font-weight: 700;
+      transition: all var(--transition);
+    }
+    .footer-social:hover {
+      border-color: var(--accent-violet);
+      color: var(--text-white);
+      background: rgba(124,58,237,0.15);
+    }
+    .footer-col-title {
+      font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-white);
+      margin-bottom: 16px;
+    }
+    .footer-col-links {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .footer-col-links a {
+      font-size: 0.85rem; color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .footer-col-links a:hover { color: var(--text-white); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-copy {
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+    .footer-refs {
+      font-size: 0.72rem; color: var(--text-muted);
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    }
+    .footer-refs a { color: var(--accent-violet); }
+    .footer-refs a:hover { color: var(--accent-pink); }
+
+    /* ─── SCROLL INDICATOR ───────────────────────────────────── */
+    .scroll-progress {
+      position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent-violet), var(--accent-pink));
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.1s linear;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 64px; }
+      .hero-right { display: none; }
+      .hero-slash { display: none; }
+      .hero-left { padding: clamp(40px, 8vw, 80px) clamp(16px, 5vw, 40px); min-height: calc(100svh - 64px); }
+      .featured-inner { grid-template-columns: 1fr; }
+      .featured-art { min-height: 260px; }
+      .featured-art::after { background: linear-gradient(to top, var(--bg-ink) 0%, transparent 60%); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .anime-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+      .newsletter { flex-direction: column; }
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+      .studios-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .anime-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .hero-stats { gap: 20px; }
+      .featured-meta { gap: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollBar"></div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="dot"></div>
+    SAKURA<span>ARC</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#browse" class="active">Browse</a></li>
+    <li><a href="#seasonal">Seasonal</a></li>
+    <li><a href="#studios">Studios</a></li>
+    <li><a href="#top">git --version</a></li>
+  </ul>
+  <a href="#browse" class="nav-cta">Start Watching</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile" id="mobileMenu">
+  <a href="#browse">Browse</a>
+  <a href="#seasonal">Seasonal</a>
+  <a href="#studios">Studios</a>
+  <a href="#top">Top Rated</a>
+  <a href="#browse" class="nav-cta">Start Watching</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg-mesh"></div>
+  <div class="hero-left">
+    <p class="hero-eyebrow">Curated for anime fans</p>
+    <h1 class="hero-title">DISCOVER YOUR<br><em>NEXT OBSESSION</em></h1>
+    <p class="hero-desc">
+      A hand-curated showcase of the greatest anime — from timeless classics to this season's breakout hits. Every frame, every arc, every world.
+    </p>
+    <div class="hero-actions">
+      <a href="#browse" class="btn-primary">Explore Library</a>
+      <a href="#featured" class="btn-ghost">
+        <span class="play-icon">
+          <svg viewBox="0 0 12 14" width="10" height="12"><path d="M1 1l10 6-10 6V1z"/></svg>
+        </span>
+        Featured Series
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">4,200+</div>
+        <div class="hero-stat-label">Series listed</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">38</div>
+        <div class="hero-stat-label">Genres</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">920K</div>
+        <div class="hero-stat-label">Community members</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-panel">
+      <img src="https://aot-portal.com/wp/wp-content/uploads/2024/11/animation_tv_sf_img-scaled-1600x2259.webp" alt="Anime art 1" loading="lazy" />
+      <span class="hero-panel-badge">TRENDING</span>
+      <div class="hero-panel-label">Attack on Titan</div>
+    </div>
+    <div class="hero-panel">
+      <img src="https://awhspitch.com/wp-content/uploads/2022/03/unnamed-3.png" alt="Anime art 2" loading="lazy" />
+      <span class="hero-panel-badge">TOP RATED</span>
+      <div class="hero-panel-label">Demon Slayer</div>
+    </div>
+    <div class="hero-panel">
+      <img src="https://comenian.org/wp-content/uploads/2024/01/unnamed-87.png" alt="Anime art 3" loading="lazy" />
+      <span class="hero-panel-badge">NEW</span>
+      <div class="hero-panel-label">Jujutsu Kaisen</div>
+    </div>
+  </div>
+  <div class="hero-slash"></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ticker-item">One Piece <span>✦</span></span>
+    <span class="ticker-item">Naruto Shippuden <span>✦</span></span>
+    <span class="ticker-item">Fullmetal Alchemist: Brotherhood <span>✦</span></span>
+    <span class="ticker-item">Hunter x Hunter <span>✦</span></span>
+    <span class="ticker-item">Steins;Gate <span>✦</span></span>
+    <span class="ticker-item">Vinland Saga <span>✦</span></span>
+    <span class="ticker-item">Mob Psycho 100 <span>✦</span></span>
+    <span class="ticker-item">Cowboy Bebop <span>✦</span></span>
+    <span class="ticker-item">Death Note <span>✦</span></span>
+    <span class="ticker-item">Chainsaw Man <span>✦</span></span>
+    <!-- duplicate for infinite scroll -->
+    <span class="ticker-item">One Piece <span>✦</span></span>
+    <span class="ticker-item">Naruto Shippuden <span>✦</span></span>
+    <span class="ticker-item">Fullmetal Alchemist: Brotherhood <span>✦</span></span>
+    <span class="ticker-item">Hunter x Hunter <span>✦</span></span>
+    <span class="ticker-item">Steins;Gate <span>✦</span></span>
+    <span class="ticker-item">Vinland Saga <span>✦</span></span>
+    <span class="ticker-item">Mob Psycho 100 <span>✦</span></span>
+    <span class="ticker-item">Cowboy Bebop <span>✦</span></span>
+    <span class="ticker-item">Death Note <span>✦</span></span>
+    <span class="ticker-item">Chainsaw Man <span>✦</span></span>
+  </div>
+</div>
+
+<!-- BROWSE -->
+<section class="section" id="browse" aria-label="Browse anime">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Library</p>
+      <h2 class="section-title">Top Ranked Series</h2>
+    </div>
+    <a href="#" class="section-link">View all</a>
+  </div>
+  <div class="filters" role="group" aria-label="Genre filters">
+    <button class="filter-pill active">All</button>
+    <button class="filter-pill">Action</button>
+    <button class="filter-pill">Romance</button>
+    <button class="filter-pill">Fantasy</button>
+    <button class="filter-pill">Sci-Fi</button>
+    <button class="filter-pill">Horror</button>
+    <button class="filter-pill">Slice of Life</button>
+    <button class="filter-pill">Isekai</button>
+    <button class="filter-pill">Sports</button>
+  </div>
+  <div class="anime-grid" id="top">
+    <!-- Card 1 -->
+    <article class="anime-card">
+      <div class="anime-card-img">
+        <img src="https://m.media-amazon.com/images/M/MV5BMzNiODA5NjYtYWExZS00OTc4LTg3N2ItYWYwYTUyYmM5MWViXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Fullmetal Alchemist" loading="lazy" />
+        <span class="card-rank">#01</span>
+        <span class="card-status status-finished">Finished</span>
+        <div class="anime-card-overlay"></div>
+        <div class="anime-card-quick">
+          <button class="quick-btn">+ List</button>
+          <button class="quick-btn outline">Info</button>
+        </div>
+      </div>
+      <div class="anime-card-body">
+        <div class="anime-card-genre">
+          <span class="genre-tag">Action</span>
+          <span class="genre-tag">Fantasy</span>
+        </div>
+        <h3 class="anime-card-title">Fullmetal Alchemist: Brotherhood</h3>
+        <div class="anime-card-meta">
+          <span class="anime-score">
+            <svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>
+            9.21
+          </span>
+          <span class="anime-eps">64 eps</span>
+        </div>
+      </div>
+    </article>
+    <!-- Card 2 -->
+    <article class="anime-card">
+      <div class="anime-card-img">
+        <img src="https://m.media-amazon.com/images/M/MV5BMzEzMzhkNDgtY2Q0YS00MDk0LTg0YzItODY5ZjNjMDc4ODI3XkEyXkFqcGc@._V1_.jpg" alt="Berserk" loading="lazy" />
+        <span class="card-rank">#02</span>
+        <span class="card-status status-finished">Finished</span>
+        <div class="anime-card-overlay"></div>
+        <div class="anime-card-quick">
+          <button class="quick-btn">+ List</button>
+          <button class="quick-btn outline">Info</button>
+        </div>
+      </div>
+      <div class="anime-card-body">
+        <div class="anime-card-genre">
+          <span class="genre-tag">Sci-Fi</span>
+          <span class="genre-tag">Thriller</span>
+        </div>
+        <h3 class="anime-card-title">Berserk</h3>
+        <div class="anime-card-meta">
+          <span class="anime-score">
+            <svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>
+            9.09
+          </span>
+          <span class="anime-eps">63 eps</span>
+        </div>
+      </div>
+    </article>
+    <!-- Card 3 -->
+    <article class="anime-card">
+      <div class="anime-card-img">
+        <img src="https://upload.wikimedia.org/wikipedia/en/8/82/Hunter_%C3%97_Hunter_%282011%29.png" alt="Hunter x Hunter" loading="lazy" />
+        <span class="card-rank">#03</span>
+        <span class="card-status status-finished">Finished</span>
+        <div class="anime-card-overlay"></div>
+        <div class="anime-card-quick">
+          <button class="quick-btn">+ List</button>
+          <button class="quick-btn outline">Info</button>
+        </div>
+      </div>
+      <div class="anime-card-body">
+        <div class="anime-card-genre">
+          <span class="genre-tag">Action</span>
+          <span class="genre-tag">Adventure</span>
+        </div>
+        <h3 class="anime-card-title">Hunter x Hunter (2011)</h3>
+        <div class="anime-card-meta">
+          <span class="anime-score">
+            <svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>
+            9.06
+          </span>
+          <span class="anime-eps">148 eps</span>
+        </div>
+      </div>
+    </article>
+    <!-- Card 4 -->
+    <article class="anime-card">
+      <div class="anime-card-img">
+        <img src="https://m.media-amazon.com/images/M/MV5BNDA3MGNmZTEtMzFiMy00ZmViLThhNmQtMjQ4ZDc5MDEyN2U1XkEyXkFqcGc@._V1_.jpg" alt="Vinland Saga" loading="lazy" />
+        <span class="card-rank">#04</span>
+        <span class="card-status status-finished">Finished</span>
+        <div class="anime-card-overlay"></div>
+        <div class="anime-card-quick">
+          <button class="quick-btn">+ List</button>
+          <button class="quick-btn outline">Info</button>
+        </div>
+      </div>
+      <div class="anime-card-body">
+        <div class="anime-card-genre">
+          <span class="genre-tag">Action</span>
+          <span class="genre-tag">Drama</span>
+        </div>
+        <h3 class="anime-card-title">Vinland Saga</h3>
+        <div class="anime-card-meta">
+          <span class="anime-score">
+            <svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>
+            8.72
+          </span>
+          <span class="anime-eps">48 eps</span>
+        </div>
+      </div>
+    </article>
+    <!-- Card 5 -->
+    <article class="anime-card">
+      <div class="anime-card-img">
+        <img src="https://www.deafsparrow.com/wp-content/uploads/2018/07/mobheader.jpg" alt="Mob Psycho 100" loading="lazy" />
+        <span class="card-rank">#05</span>
+        <span class="card-status status-finished">Finished</span>
+        <div class="anime-card-overlay"></div>
+        <div class="anime-card-quick">
+          <button class="quick-btn">+ List</button>
+          <button class="quick-btn outline">Info</button>
+        </div>
+      </div>
+      <div class="anime-card-body">
+        <div class="anime-card-genre">
+          <span class="genre-tag">Action</span>
+          <span class="genre-tag">Comedy</span>
+        </div>
+        <h3 class="anime-card-title">Mob Psycho 100</h3>
+        <div class="anime-card-meta">
+          <span class="anime-score">
+            <svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>
+            8.84
+          </span>
+          <span class="anime-eps">37 eps</span>
+        </div>
+      </div>
+    </article>
+    <!-- Card 6 -->
+    <article class="anime-card">
+      <div class="anime-card-img">
+        <img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974725762/frieren-beyond-journeys-end-vol-1-9781974725762_hr.jpg" alt="Frieren" loading="lazy" />
+        <span class="card-rank">#06</span>
+        <span class="card-status status-airing">Airing</span>
+        <div class="anime-card-overlay"></div>
+        <div class="anime-card-quick">
+          <button class="quick-btn">+ List</button>
+          <button class="quick-btn outline">Info</button>
+        </div>
+      </div>
+      <div class="anime-card-body">
+        <div class="anime-card-genre">
+          <span class="genre-tag">Fantasy</span>
+          <span class="genre-tag">Drama</span>
+        </div>
+        <h3 class="anime-card-title">Frieren: Beyond Journey's End</h3>
+        <div class="anime-card-meta">
+          <span class="anime-score">
+            <svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>
+            9.37
+          </span>
+          <span class="anime-eps">28 eps</span>
+        </div>
+      </div>
+    </article>
+    <!-- Card 7 -->
+    <article class="anime-card">
+      <div class="anime-card-img">
+        <img src="https://cdn.displate.com/artwork/270x380/2025-05-26/9a579dd43af2c32371589d6e6ea49db1_ac80afab18a1544defda992138b2c732.jpg" alt="Jujutsu Kaisen" loading="lazy" />
+        <span class="card-rank">#07</span>
+        <span class="card-status status-airing">Airing</span>
+        <div class="anime-card-overlay"></div>
+        <div class="anime-card-quick">
+          <button class="quick-btn">+ List</button>
+          <button class="quick-btn outline">Info</button>
+        </div>
+      </div>
+      <div class="anime-card-body">
+        <div class="anime-card-genre">
+          <span class="genre-tag">Action</span>
+          <span class="genre-tag">Horror</span>
+        </div>
+        <h3 class="anime-card-title">Jujutsu Kaisen</h3>
+        <div class="anime-card-meta">
+          <span class="anime-score">
+            <svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>
+            8.65
+          </span>
+          <span class="anime-eps">47 eps</span>
+        </div>
+      </div>
+    </article>
+    <!-- Card 8 -->
+    <article class="anime-card">
+      <div class="anime-card-img">
+        <img src="https://m.media-amazon.com/images/M/MV5BMTNjNGU4NTUtYmVjMy00YjRiLTkxMWUtNzZkMDNiYjZhNmViXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="One Piece" loading="lazy" />
+        <span class="card-rank">#08</span>
+        <span class="card-status status-airing">Airing</span>
+        <div class="anime-card-overlay"></div>
+        <div class="anime-card-quick">
+          <button class="quick-btn">+ List</button>
+          <button class="quick-btn outline">Info</button>
+        </div>
+      </div>
+      <div class="anime-card-body">
+        <div class="anime-card-genre">
+          <span class="genre-tag">Adventure</span>
+          <span class="genre-tag">Fantasy</span>
+        </div>
+        <h3 class="anime-card-title">One Piece</h3>
+        <div class="anime-card-meta">
+          <span class="anime-score">
+            <svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>
+            8.71
+          </span>
+          <span class="anime-eps">1000+ eps</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured" id="featured" aria-label="Featured series">
+  <div class="section" style="padding-bottom: 0; padding-top: 0;">
+    <div style="padding: clamp(32px, 5vw, 64px) 0 0;">
+      <p class="section-eyebrow">Editor's Pick</p>
+      <h2 class="section-title" style="margin-bottom: 32px;">Featured Series</h2>
+    </div>
+  </div>
+  <div class="featured-inner">
+    <div class="featured-art">
+      <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/798080/page_bg_raw.jpg?t=1714464853" alt="Attack on Titan" loading="lazy" />
+      <span class="featured-art-badge">EDITOR'S PICK</span>
+    </div>
+    <div class="featured-content">
+      <p class="featured-label">// Season 4 · Final Arc</p>
+      <h3 class="featured-title">ATTACK ON TITAN</h3>
+      <p class="featured-desc">
+        Humanity cowers behind enormous walls to escape the giant humanoid Titans, but when a young boy loses his mother, he vows to rid the world of every last Titan — and uncovers truths that shatter everything he believed.
+      </p>
+      <div class="featured-tags">
+        <span class="featured-tag">Action</span>
+        <span class="featured-tag">Dark Fantasy</span>
+        <span class="featured-tag">Military</span>
+        <span class="featured-tag">Mystery</span>
+      </div>
+      <div class="featured-meta">
+        <div class="featured-meta-item">
+          <div class="featured-meta-val">9.11</div>
+          <div class="featured-meta-key">MAL Score</div>
+        </div>
+        <div class="featured-meta-item">
+          <div class="featured-meta-val">87 eps</div>
+          <div class="featured-meta-key">Episodes</div>
+        </div>
+        <div class="featured-meta-item">
+          <div class="featured-meta-val">WIT / MAPPA</div>
+          <div class="featured-meta-key">Studio</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+          <a href="https://www.youtube.com/watch?v=MGRm4IzK1SQ"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn-ghost">
+  <span class="play-icon">
+    <svg viewBox="0 0 12 14" width="10" height="12">
+      <path d="M1 1l10 6-10 6V1z"/>
+    </svg>
+  </span>
+          Watch Trailer
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONAL -->
+<section class="section" id="seasonal" aria-label="Seasonal picks">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Spring 2025</p>
+      <h2 class="section-title">This Season's Picks</h2>
+    </div>
+    <a href="#" class="section-link">Full schedule</a>
+  </div>
+  <div class="seasonal-scroll">
+    <div class="seasonal-card">
+      <div class="seasonal-card-img">
+        <img src="https://resizing.flixster.com/ChafGu2e-ZWTxSZOycoILjKeRqw=/fit-in/352x330/v2/https://resizing.flixster.com/WvUR0LcCwPkfo07dl1CChnL1f6o=/ems.cHJkLWVtcy1hc3NldHMvdHZzZXJpZXMvMzRlNmFmN2MtNjA2Mi00MTUwLTg2MGYtOGZlN2M5OGRjZWUzLnBuZw==" alt="Seasonal 1" loading="lazy" />
+      </div>
+      <div class="seasonal-card-body">
+        <h4 class="seasonal-card-title">Solo Leveling Season 2</h4>
+        <span class="seasonal-card-score"><svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>8.9</span>
+      </div>
+    </div>
+    <div class="seasonal-card">
+      <div class="seasonal-card-img">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq19IM0GeH-G5iqw8bZedp5BKFZiXMBaGpUA&s" alt="Seasonal 2" loading="lazy" />
+      </div>
+      <div class="seasonal-card-body">
+        <h4 class="seasonal-card-title">Chainsaw Man Part 2</h4>
+        <span class="seasonal-card-score"><svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>8.5</span>
+      </div>
+    </div>
+    <div class="seasonal-card">
+      <div class="seasonal-card-img">
+        <img src="https://m.media-amazon.com/images/M/MV5BNWFlNmJkN2YtNGRiZS00NjExLTlmNmEtYzdiMTdiZmMzYzAwXkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg" alt="Seasonal 3" loading="lazy" />
+      </div>
+      <div class="seasonal-card-body">
+        <h4 class="seasonal-card-title">Blue Lock Season 2</h4>
+        <span class="seasonal-card-score"><svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>8.3</span>
+      </div>
+    </div>
+    <div class="seasonal-card">
+      <div class="seasonal-card-img">
+        <img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974759187/my-hero-academia-vol-42-9781974759187_hr.jpg" alt="Seasonal 4" loading="lazy" />
+      </div>
+      <div class="seasonal-card-body">
+        <h4 class="seasonal-card-title">My Hero Academia S7</h4>
+        <span class="seasonal-card-score"><svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>8.1</span>
+      </div>
+    </div>
+    <div class="seasonal-card">
+      <div class="seasonal-card-img">
+        <img src="https://m.media-amazon.com/images/M/MV5BYWFhOWMxNTYtZThiMi00ZmQ5LTlmODktN2QwNzUyZjMyZGQzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Seasonal 5" loading="lazy" />
+      </div>
+      <div class="seasonal-card-body">
+        <h4 class="seasonal-card-title">Dandadan</h4>
+        <span class="seasonal-card-score"><svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>8.7</span>
+      </div>
+    </div>
+    <div class="seasonal-card">
+      <div class="seasonal-card-img">
+        <img src="https://m.media-amazon.com/images/M/MV5BMjgyM2QzMjAtOGZjOS00OGFkLTkxZGYtMDJjZGM5MzIzYmM3XkEyXkFqcGc@._V1_.jpg" alt="Seasonal 6" loading="lazy" />
+      </div>
+      <div class="seasonal-card-body">
+        <h4 class="seasonal-card-title">Bleach</h4>
+        <span class="seasonal-card-score"><svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>8.8</span>
+      </div>
+    </div>
+    <div class="seasonal-card">
+      <div class="seasonal-card-img">
+        <img src="https://upload.wikimedia.org/wikipedia/en/a/a2/Zenshu_anime_key_visual.jpg" alt="Seasonal 7" loading="lazy" />
+      </div>
+      <div class="seasonal-card-body">
+        <h4 class="seasonal-card-title">Zenshu</h4>
+        <span class="seasonal-card-score"><svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>7.9</span>
+      </div>
+    </div>
+    <div class="seasonal-card">
+      <div class="seasonal-card-img">
+        <img src="https://m.media-amazon.com/images/M/MV5BNzc3OGYwMWEtNDVjYS00MGI3LWIzOGMtZTQ2NjQ3Njk3MzAyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Seasonal 8" loading="lazy" />
+      </div>
+      <div class="seasonal-card-body">
+        <h4 class="seasonal-card-title">Uzumaki (2025)</h4>
+        <span class="seasonal-card-score"><svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5H11L8.5 5.5l1 3.5L6 7 2.5 9l1-3.5L1 3.5h3.5z"/></svg>8.4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIOS -->
+<section class="section studios-section" id="studios" aria-label="Studios">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Production Houses</p>
+      <h2 class="section-title">Top Studios</h2>
+    </div>
+    <a href="#" class="section-link">All studios</a>
+  </div>
+  <div class="studios-grid">
+    <div class="studio-card">
+      <div class="studio-icon" style="background:rgba(124,58,237,0.15);">🌪️</div>
+      <div class="studio-name">MAPPA</div>
+      <div class="studio-count">47 titles</div>
+    </div>
+    <div class="studio-card">
+      <div class="studio-icon" style="background:rgba(244,114,182,0.15);">⛩️</div>
+      <div class="studio-name">ufotable</div>
+      <div class="studio-count">31 titles</div>
+    </div>
+    <div class="studio-card">
+      <div class="studio-icon" style="background:rgba(251,191,36,0.12);">🌊</div>
+      <div class="studio-name">WIT Studio</div>
+      <div class="studio-count">28 titles</div>
+    </div>
+    <div class="studio-card">
+      <div class="studio-icon" style="background:rgba(52,211,153,0.12);">🤖</div>
+      <div class="studio-name">Bones</div>
+      <div class="studio-count">54 titles</div>
+    </div>
+    <div class="studio-card">
+      <div class="studio-icon" style="background:rgba(248,113,113,0.12);">🔥</div>
+      <div class="studio-name">Trigger</div>
+      <div class="studio-count">22 titles</div>
+    </div>
+    <div class="studio-card">
+      <div class="studio-icon" style="background:rgba(167,139,250,0.12);">🌙</div>
+      <div class="studio-name">A-1 Pictures</div>
+      <div class="studio-count">76 titles</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter" aria-label="Newsletter signup">
+  <div class="newsletter-text">
+    <p class="section-eyebrow">Stay current</p>
+    <h3 class="newsletter-title">NEW SEASON ALERTS<br>STRAIGHT TO YOUR INBOX</h3>
+    <p class="newsletter-sub">Get curated picks, seasonal charts, and studio news — no spam, unsubscribe any time.</p>
+  </div>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="you@example.com" aria-label="Email address" />
+    <button class="btn-primary" type="button">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" aria-label="Site footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:14px;">
+        <div class="dot"></div>
+        SAKURA<span>ARC</span>
+      </div>
+      <p class="footer-tagline">
+        A curated showcase for anime fans — celebrating the art, stories, and studios that define Japanese animation.
+      </p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" aria-label="Twitter">𝕏</a>
+        <a href="#" class="footer-social" aria-label="Discord">DC</a>
+        <a href="#" class="footer-social" aria-label="Instagram">IG</a>
+        <a href="#" class="footer-social" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Explore</p>
+      <ul class="footer-col-links">
+        <li><a href="#browse">Browse All</a></li>
+        <li><a href="#seasonal">Seasonal Chart</a></li>
+        <li><a href="#top">Top Ranked</a></li>
+        <li><a href="#">New Releases</a></li>
+        <li><a href="#">Movies</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Genres</p>
+      <ul class="footer-col-links">
+        <li><a href="#">Action</a></li>
+        <li><a href="#">Romance</a></li>
+        <li><a href="#">Isekai</a></li>
+        <li><a href="#">Fantasy</a></li>
+        <li><a href="#">Sci-Fi</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">About</p>
+      <ul class="footer-col-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contribute</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 SakuraArc. A fan-made showcase project — not affiliated with any studio or licensor.</p>
+    <div class="footer-refs">
+      <span>Design inspired by:</span>
+      <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>
+      <a href="https://myanimelist.net" target="_blank" rel="noopener">MyAnimeList</a>
+      <a href="https://www.crunchyroll.com" target="_blank" rel="noopener">Crunchyroll</a>
+      <a href="https://dribbble.com/search/anime-website" target="_blank" rel="noopener">Dribbble Anime UI</a>
+      <a href="https://www.behance.net/search/projects/anime%20website" target="_blank" rel="noopener">Behance Anime</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  const scrollBar = document.getElementById('scrollBar');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    scrollBar.style.transform = `scaleX(${Math.min(pct, 1)})`;
+  }, { passive: true });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Filter pills
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // Scroll-reveal for cards (lightweight, no library)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.anime-card, .studio-card, .seasonal-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = `opacity 0.5s ease ${i * 0.04}s, transform 0.5s ease ${i * 0.04}s, border-color 0.22s, box-shadow 0.22s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
